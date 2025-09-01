@@ -1,0 +1,113 @@
+:root {
+  --navy: #001f3f;
+  --tan: #d2b48c;
+  --light-bg: #fdf6ec;
+  --white: #ffffff;
+  --gray: #f0f0f0;
+  --text-dark: #222;
+  --text-light: #f9f9f9;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light-bg);
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--navy);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: var(--navy);
+    color: var(--text-light);
+}
+
+tr:hover {
+    background: var(--gray);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.back-link:hover {
+    background: var(--tan);
+    color: var(--navy);
+}
+
+/* Remarks column wrapping */
+table td:nth-child(7) {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 250px;
+}
+
+/* Empty remarks display */
+table td:nth-child(7):empty::after {
+    content: "No remarks";
+    font-style: italic;
+    color: #888;
+}
+
+/* Responsive Design for Mobile */
+@media screen and (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        background: var(--white);
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    td:before {
+        position: absolute;
+        left: 15px;
+        top: 10px;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+        color: var(--navy);
+        content: attr(data-label);
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+}

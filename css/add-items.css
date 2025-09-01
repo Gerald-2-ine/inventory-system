@@ -1,0 +1,108 @@
+:root {
+    --navy: #001f3f;
+    --tan: #d2b48c;
+    --light-bg: #fdf6ec;
+    --white: #ffffff;
+    --gray: #f0f0f0;
+    --text-dark: #222;
+    --text-light: #f9f9f9;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light-bg);
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.back-link:hover {
+    background: var(--tan);
+    color: var(--navy);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: var(--navy);
+    color: var(--text-light);
+}
+
+tr:hover {
+    background: var(--gray);
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+}
+
+#addRowBtn {
+    background: var(--tan);
+    color: var(--navy);
+    padding: 8px 12px;
+    margin-top: 10px;
+}
+
+#addRowBtn:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.remove-row {
+    background: #dc3545;
+    color: white;
+    padding: 5px 10px;
+}
+
+.remove-row:hover {
+    background: #a71d2a;
+}
+
+.submit-btn {
+    display: block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.submit-btn:hover {
+    background: var(--tan);
+    color: var(--navy);
+}

@@ -1,0 +1,88 @@
+:root {
+    --navy: #001f3f;
+    --tan: #d2b48c;
+    --light-bg: #fdf6ec;
+    --white: #ffffff;
+    --gray: #f0f0f0;
+    --text-dark: #222;
+    --text-light: #f9f9f9;
+}
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--navy);
+    margin: 0;
+    padding: 0;
+    color: var(--navy);
+}
+
+/* Container for the form */
+.container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: #fdf6ec;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Form elements */
+h2 {
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    border-color: #001f3f;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 5px;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.btn {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: var(--tan);
+    color: var(--navy);
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 10px;
+    /* space between buttons */
+}
+
+.button-group .btn {
+    flex: 1;
+    /* make buttons equal width */
+    text-align: center;
+}
+
+.btn-secondary {
+    background-color: var(--gray);
+    color: var(--navy);
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+/*

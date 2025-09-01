@@ -1,0 +1,180 @@
+:root {
+    --navy: #001f3f;
+    --tan: #d2b48c;
+    --light-bg: #fdf6ec;
+    --white: #ffffff;
+    --gray: #f0f0f0;
+    --text-dark: #222;
+    --text-light: #f9f9f9;
+}
+
+/* ...existing code... */
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--light-bg);
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 32px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.message {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    background: #eaf7ea;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+}
+
+.back-link:hover {
+    background: var(--tan);
+    color: var(--navy);
+}
+
+.table-container {
+    width: 100%;
+    margin-bottom: 32px;
+    padding: 0; /* Remove any side padding */
+    overflow-x: auto; /* Allow horizontal scrolling on small screens */
+    align-self: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin: 0; /* Remove default margin */
+}
+
+/* ...existing code... */
+th, td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: var(--navy);
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: var(--gray);
+}
+
+input, select {
+    width: 100%;
+    padding: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+button, .remove-row {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    margin-left: 0px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.submit-btn {
+    background: var(--tan);
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.remove-row {
+    background: #dc3545;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.remove-row:hover {
+    background: #a71d2a;
+}
+/* ...existing code... */
+
+.add-user-form {
+    margin-bottom: 32px;
+}
+
+.add-user-form .table-container table {
+    width: 100%;
+}
+.add-user-form td {
+    vertical-align: middle;
+}
+
+.submit-btn {
+    background: var(--tan);
+    color: var(--navy);
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+/* Optional: Center the button in its cell */
+.add-user-form td:last-child {
+    text-align: center;
+}
+
+
+/* ...existing code... */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+    th, td {
+        padding: 8px 4px;
+    }
+}
