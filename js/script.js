@@ -1,5 +1,5 @@
-/* js/script.js placeholder */
-// negative numbers on quantity
+/* js/script.js placeholder*/
+// remove negative numbers on quantity done
 // improve on the manage user page 
 // there is a bug on the add users 
 // the role dropdown is not working properly

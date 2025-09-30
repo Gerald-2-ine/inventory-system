@@ -46,3 +46,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update'])) {
 <?php if (isset($error)): ?>
     <p style="color: red;"><?php echo $error; ?></p>
 <?php endif; ?>
+

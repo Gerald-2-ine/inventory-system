@@ -109,7 +109,7 @@ $result = $conn->query("SELECT id, username, role FROM users ORDER BY id ASC");
                                 <select name="role" required>
                                     <option value="">Select</option>
                                     <option value="admin">Admin</option>
-                                    <option value="staff">Staff</option>
+                                    <option value="staff">User</option>
                                 </select>
                             </td>
                             <td><button type="submit" name="add_user" class="submit-btn">Add</button></td>

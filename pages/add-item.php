@@ -19,9 +19,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['items'])) {
         // Ensure array keys exist
         $item_name = isset($item['item_name']) ? trim($item['item_name']) : '';
         $category = isset($item['category']) ? trim($item['category']) : '';
-        $quantity = isset($item['quantity']) ? (int)$item['quantity'] : -1;
+        $quantity = isset($item['quantity']) ? (int)$item['quantity'] : 1;
 
-        if (!empty($item_name) && !empty($category) && $quantity >= 0) {
+        if (!empty($item_name) && !empty($category) && $quantity > 0) {
             // Insert into items table
             $stmt = $conn->prepare("INSERT INTO items (item_name, category, quantity) VALUES (?, ?, ?)");
             $stmt->bind_param("ssi", $item_name, $category, $quantity);
@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['items'])) {
             row.innerHTML = `
                 <td><input type="text" name="items[${tableBody.rows.length}][item_name]" required></td>
                 <td><input type="text" name="items[${tableBody.rows.length}][category]" required></td>
-                <td><input type="number" name="items[${tableBody.rows.length}][quantity]" min="0" required></td>
+                <td><input type="number" name="items[${tableBody.rows.length}][quantity]" min="1" required></td>
                 <td><button type="button" class="remove-row" onclick="removeRow(this)">Remove</button></td>
             `;
             tableBody.appendChild(row);
@@ -90,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['items'])) {
                     <tr>
                         <td><input type="text" name="items[0][item_name]" required></td>
                         <td><input type="text" name="items[0][category]" required></td>
-                        <td><input type="number" name="items[0][quantity]" min="0" required></td>
+                        <td><input type="number" name="items[0][quantity]" min="1" required></td>
                         <td><button type="button" class="remove-row" onclick="removeRow(this)">Remove</button></td>
                     </tr>
                 </tbody>
