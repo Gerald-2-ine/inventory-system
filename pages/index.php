@@ -8,9 +8,8 @@
 </head>
 <body>
     <div class="box">
-        <h1>👋 Welcome!</h1>
-        <p>Inventory Management System</p>
-        <span><a href="../pages/signup.php">Sign Up</a>
+        <h1>👋 Welcome!</h1><br>
+        <span class="action" ><a href="../pages/signup.php">Sign Up</a>
         <p>or</p>
         <a href="../pages/login.php">Login</a></span>
     </div>

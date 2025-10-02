@@ -14,31 +14,39 @@ require_once '../includes/db.php';
 $message = "";
 
 // Handle Add User
+
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['add_user'])) {
+    $full_name = trim($_POST['full_name']);
     $new_username = trim($_POST['username']);
+    $email = trim($_POST['email']);
     $password = trim($_POST['password']);
     $role = trim($_POST['role']);
 
-    if (!empty($new_username) && !empty($password) && !empty($role)) {
-        // Check for duplicate username
-        $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
-        $stmt->bind_param("s", $new_username);
-        $stmt->execute();
-        $stmt->store_result();
-        if ($stmt->num_rows > 0) {
-            $message = "Username already exists!";
+    if (!empty($full_name) && !empty($new_username) && !empty($email) && !empty($password) && !empty($role)) {
+        // Email format validation
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $message = "Please enter a valid email address.";
         } else {
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            $stmt->close();
-            $stmt = $conn->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
-            $stmt->bind_param("sss", $new_username, $hashed_password, $role);
-            if ($stmt->execute()) {
-                $message = "User added successfully!";
+            // Check for duplicate username
+            $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
+            $stmt->bind_param("s", $new_username);
+            $stmt->execute();
+            $stmt->store_result();
+            if ($stmt->num_rows > 0) {
+                $message = "Username already exists!";
             } else {
-                $message = "Error adding user.";
+                $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+                $stmt->close();
+                $stmt = $conn->prepare("INSERT INTO users (full_name, username, email, password, role) VALUES (?, ?, ?, ?, ?)");
+                $stmt->bind_param("sssss", $full_name, $new_username, $email, $hashed_password, $role);
+                if ($stmt->execute()) {
+                    $message = "User added successfully!";
+                } else {
+                    $message = "Error adding user: " . $stmt->error;
+                }
             }
+            $stmt->close();
         }
-        $stmt->close();
     } else {
         $message = "All fields are required.";
     }
@@ -91,31 +99,37 @@ $result = $conn->query("SELECT id, username, role FROM users ORDER BY id ASC");
         <?php endif; ?>
 
         <form method="POST" class="add-user-form">
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Password</th>
-                            <th>Role</th>
-                            <th>Add</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><input type="text" name="username" required></td>
-                            <td><input type="password" name="password" required></td>
-                            <td>
-                                <select name="role" required>
-                                    <option value="">Select</option>
-                                    <option value="admin">Admin</option>
-                                    <option value="staff">User</option>
-                                </select>
-                            </td>
-                            <td><button type="submit" name="add_user" class="submit-btn">Add</button></td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="add-user-card">
+                <h2>Add New User</h2>
+                <div class="add-user-fields">
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" name="full_name" id="full_name" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" name="username" id="username" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="text" name="email" id="email" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select name="role" id="role" required>
+                            <option value="">Select</option>
+                            <option value="admin">Admin</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-group-btn">
+                        <button type="submit" name="add_user" class="submit-btn">Add User</button>
+                    </div>
+                </div>
             </div>
         </form>
 

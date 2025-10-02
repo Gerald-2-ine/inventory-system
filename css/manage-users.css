@@ -60,54 +60,14 @@ h1, h2 {
     color: var(--navy);
 }
 
-.table-container {
-    width: 100%;
-    margin-bottom: 32px;
-    padding: 0; /* Remove any side padding */
-    overflow-x: auto; /* Allow horizontal scrolling on small screens */
-    align-self: center;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--white);
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-    margin: 0; /* Remove default margin */
-}
-
-/* ...existing code... */
-th, td {
-    padding: 12px 10px;
-    border-bottom: 1px solid #eee;
-    text-align: left;
-}
-
-th {
-    background: var(--navy);
-    color: var(--text-light);
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-tr:last-child td {
-    border-bottom: none;
-}
-
-tr:hover {
-    background: var(--gray);
-}
-
-input, select {
+/* input, select {
     width: 100%;
     padding: 7px;
     box-sizing: border-box;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-}
+} */
 
 button, .remove-row {
     cursor: pointer;
@@ -117,17 +77,6 @@ button, .remove-row {
     font-size: 1rem;
     margin-left: 0px;
     transition: background 0.3s, color 0.3s;
-}
-
-.submit-btn {
-    background: var(--tan);
-    color: var(--navy);
-    font-weight: bold;
-}
-
-.submit-btn:hover {
-    background: var(--navy);
-    color: var(--white);
 }
 
 .remove-row {
@@ -167,6 +116,124 @@ button, .remove-row {
     text-align: center;
 }
 
+.add-user-card {
+    max-width: 600px;
+    margin: 0 auto 32px auto;
+    background: #f8f8f8;
+    border-radius: 8px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    padding: 32px 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.add-user-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--navy);
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.add-user-fields {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+}
+
+.form-group {
+    flex: 1 1 180px;
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.form-group-btn {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px 0;
+    background: var(--tan);
+    color: var(--navy);
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* Expand table container and align contents */
+.table-container {
+    width: 100%;
+    margin-bottom: 32px;
+    padding: 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    table-layout: auto;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin: 0;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 1rem;
+}
+
+th {
+    background: var(--navy);
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: var(--gray);
+}
 
 /* ...existing code... */
 
@@ -174,7 +241,14 @@ button, .remove-row {
     .container {
         padding: 12px;
     }
+
+    .add-user-card, table {
+        min-width: 0;
+        width: 100%;
+    }
+
     th, td {
-        padding: 8px 4px;
+        padding: 10px 6px;
+        font-size: 0.95rem;
     }
 }

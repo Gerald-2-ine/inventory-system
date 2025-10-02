@@ -4,6 +4,36 @@ session_start();
 // ...existing code...
 require_once '../includes/db.php'; // Make sure this points to your database connection
 
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['quick_add'])) {
+  $item_name = trim($_POST['quick_item_name']);
+  $category = trim($_POST['quick_category']);
+  $quantity = (int) $_POST['quick_quantity'];
+  $username = $_SESSION['username'];
+
+  if (!empty($item_name) && !empty($category) && $quantity > 0) {
+    $stmt = $conn->prepare("INSERT INTO items (item_name, category, quantity) VALUES (?, ?, ?)");
+    $stmt->bind_param("ssi", $item_name, $category, $quantity);
+    $success = $stmt->execute();
+    if ($success) {
+      // Log action
+      $action_type = 'added';
+      $log_stmt = $conn->prepare("INSERT INTO inventory_log (item_name, action_type, quantity, performed_by) VALUES (?, ?, ?, ?)");
+      $log_stmt->bind_param("ssis", $item_name, $action_type, $quantity, $username);
+      $log_stmt->execute();
+      $log_stmt->close();
+      $stmt->close();
+      header("Location: dashboard.php?quickadd=success");
+      exit();
+    } else {
+      $stmt->close();
+      header("Location: dashboard.php?quickadd=error");
+      exit();
+    }
+  } else {
+    header("Location: dashboard.php?quickadd=invalid");
+    exit();
+  }
+}
 // Get total number of items
 $total_items = 0;
 $low_stock = 0;
@@ -63,29 +93,42 @@ if (!isset($_SESSION['username'])) {
       <span style="font-size: 1.2rem;">Inventory</span>
       <span class="close-icon" onclick="closeSidebar()">&#10006;</span>
     </div>
-<?php
-// ...existing code...
-?>
-<div class="nav">
-  <a href="dashboard.php" class="active">Dashboard</a>
-  <a href="add-item.php">Add Item</a>
-  <a href="view-items.php">View Items</a>
-  <a href="view-logs.php">View Logs</a>
-  <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-    <a href="manage-users.php">Manage Users</a>
-  <?php endif; ?>
-  <a href="logout.php" onclick="return confirm('Are you sure you want to logout?');">Logout</a>
-</div>
-<?php
-// ...existing code...
-?>
+    <?php
+    // ...existing code...
+    ?>
+    <div class="nav">
+      <a href="dashboard.php" class="active">Dashboard</a>
+      <a href="add-item.php">Add Item</a>
+      <a href="view-items.php">View Items</a>
+      <a href="view-logs.php">View Logs</a>
+      <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+        <a href="manage-users.php">Manage Users</a>
+      <?php endif; ?>
+      <a href="logout.php" onclick="return confirm('Are you sure you want to logout?');">Logout</a>
+    </div>
+    <?php
+    // ...existing code...
+    ?>
   </div>
 
   <!-- Main Content -->
   <div class="main" style="margin-top: 0;">
+
+    <?php
+    // Show quick add status messages
+    if (isset($_GET['quickadd'])) {
+      if ($_GET['quickadd'] === 'success') {
+        echo '<div class="message success" id="quickadd-message" style="color: #218838;">Item added successfully!</div>';
+      } elseif ($_GET['quickadd'] === 'error') {
+        echo '<div class="message error" id="quickadd-message" style="color: #d51111ff;">Error adding item. Please try again.</div>';
+      } elseif ($_GET['quickadd'] === 'invalid') {
+        echo '<div class="message error" id="quickadd-message" style="color: #edf423ff;">Please fill all fields and enter a valid quantity.</div>';
+      }
+    }
+    ?>
     <div class="topbar">
       <h1>Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
-      <input type="text" placeholder="Search inventory..." />
+      <!-- <input type="text" placeholder="Search inventory..." /> -->
     </div>
 
     <div class="card users">
@@ -100,11 +143,11 @@ if (!isset($_SESSION['username'])) {
 
     <div class="quick-add">
       <h2>Quick Add Item</h2>
-      <form action="add-item.php" method="POST">
-        <input type="text" name="item_name" placeholder="Item Name" required />
-        <input type="text" name="category" placeholder="Category" required />
-        <input type="number" name="quantity" placeholder="Quantity" required />
-        <button type="submit" name="add">Add</button>
+      <form method="POST" action="dashboard.php">
+        <input type="text" name="quick_item_name" placeholder="Item Name" required />
+        <input type="text" name="quick_category" placeholder="Category" required />
+        <input type="number" name="quick_quantity" placeholder="Quantity" min="1" required />
+        <button type="submit" name="quick_add">Add</button>
       </form>
     </div>
 
@@ -137,7 +180,7 @@ if (!isset($_SESSION['username'])) {
   </div>
 
 
-  <!-- Sidebar Toggle Script -->
+  <!-- Sidebar Toggle Script and Auto-hide Message -->
   <script>
     function openSidebar() {
       document.getElementById('sidebar').classList.add('active');
@@ -146,6 +189,16 @@ if (!isset($_SESSION['username'])) {
     function closeSidebar() {
       document.getElementById('sidebar').classList.remove('active');
     }
+
+    // Auto-hide quick add message after 3 seconds
+    window.addEventListener('DOMContentLoaded', function() {
+      var msg = document.getElementById('quickadd-message');
+      if (msg) {
+        setTimeout(function() {
+          msg.style.display = 'none';
+        }, 3000);
+      }
+    });
   </script>
 
 </body>
