@@ -1,0 +1,5 @@
+{
+  "name": "monalisa/auth-app",
+  "description": "Simple PHP Authentication System",
+  "require": {}
+}
