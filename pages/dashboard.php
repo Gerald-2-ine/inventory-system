@@ -123,7 +123,7 @@ if (!isset($_SESSION['username'])) {
         echo '<div class="message error" id="quickadd-message" style="color: #d51111ff;">Error adding item. Please try again.</div>';
       } elseif ($_GET['quickadd'] === 'invalid') {
         echo '<div class="message error" id="quickadd-message" style="color: #edf423ff;">Please fill all fields and enter a valid quantity.</div>';
-      }
+      }git 
     }
     ?>
     <div class="topbar">
